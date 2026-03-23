@@ -1,0 +1,445 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">import React, { useState, useEffect } from 'react';</p>
+<p class="p1">import {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>Radio,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>TrendingUp,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>Users,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>Hammer,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>CheckCircle2,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>PlayCircle,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>PauseCircle,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Mic2,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Gift,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Smartphone,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Calendar,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ChevronRight,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Calculator,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>HardHat</p>
+<p class="p1">} from 'lucide-react';</p>
+<p class="p2"><br></p>
+<p class="p1">// --- Data ---</p>
+<p class="p1">const packages = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>limpopo: [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'l1', name: 'General Limpopo Package', value: 240000, saving: 120000, cost: 120000 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'l2', name: 'Vhembe FM', value: 210000, saving: 60000, cost: 150000 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'l3', name: 'Giyani FM &amp; Energy FM', value: 303750, saving: 101250, cost: 202500, notes: 'Includes 2x Interviews &amp; 1x 3-hour Outside Broadcast' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mpumalanga: [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'm1', name: 'General Mpumalanga Package', value: 225000, saving: 75000, cost: 150000 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'm2', name: 'Nkomazi FM', value: 178000, saving: 66000, cost: 112000 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'm3', name: 'Emalahleni FM &amp; MCRS FM', value: 150000, saving: 61200, cost: 88800 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>]</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const formatCurrency = (amount) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', minimumFractionDigits: 0 }).format(amount);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// --- Components ---</p>
+<p class="p2"><br></p>
+<p class="p1">const MockAudioPlayer = ({ title, script, soundEffect }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [isPlaying, setIsPlaying] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [progress, setProgress] = useState(0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let interval;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (isPlaying) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>interval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setProgress(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (p &gt;= 100) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setIsPlaying(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return p + 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 300);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if (progress &gt; 0 &amp;&amp; progress &lt; 100) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setProgress(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return () =&gt; clearInterval(interval);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, [isPlaying, progress]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h4 className="font-bold text-slate-800 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Mic2 className="w-5 h-5 text-orange-600" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{title}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>onClick={() =&gt; setIsPlaying(!isPlaying)}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>className="text-orange-600 hover:text-orange-700 transition-colors focus:outline-none"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{isPlaying ? &lt;PauseCircle className="w-10 h-10" /&gt; : &lt;PlayCircle className="w-10 h-10" /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Progress Bar */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="h-2 w-full bg-slate-100 rounded-full mb-6 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>className="h-full bg-orange-600 transition-all duration-300 ease-linear"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style={{ width: `${progress}%` }}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="space-y-4 text-slate-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{soundEffect &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-slate-50 p-3 rounded-lg italic text-sm border-l-4 border-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;Audio:&lt;/strong&gt; {soundEffect}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Voiceover:&lt;/strong&gt; "{script}"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const PackageCard = ({ pkg, isSelected, onToggle }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>onClick={() =&gt; onToggle(pkg.id)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>className={`relative cursor-pointer transition-all duration-300 rounded-2xl p-6 border-2 ${</p>
+<p class="p1"><span class="Apple-converted-space">        </span>isSelected<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>? 'border-orange-500 bg-orange-50/50 shadow-md transform -translate-y-1'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>: 'border-slate-200 bg-white hover:border-orange-200 hover:shadow-sm'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}`}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{isSelected &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="absolute top-4 right-4 text-orange-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;CheckCircle2 className="w-6 h-6 fill-current text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)}</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h4 className="text-xl font-bold text-slate-900 mb-2 pr-8"&gt;{pkg.name}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{pkg.notes &amp;&amp; &lt;p className="text-xs font-semibold text-orange-600 mb-4 bg-orange-100 inline-block px-2 py-1 rounded"&gt;{pkg.notes}&lt;/p&gt;}</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="space-y-2 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="flex justify-between text-sm text-slate-500 line-through"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;Campaign Value:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;{formatCurrency(pkg.value)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="flex justify-between text-sm font-medium text-emerald-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;Campaign Saving:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;{formatCurrency(pkg.saving)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="pt-4 border-t border-slate-100 flex justify-between items-end mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span className="text-sm font-bold text-slate-900"&gt;Your Cost&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span className="text-2xl font-black text-slate-900"&gt;{formatCurrency(pkg.cost)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">export default function App() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [activeTab, setActiveTab] = useState(1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [selectedPackages, setSelectedPackages] = useState([]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const togglePackage = (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setSelectedPackages(prev =&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>prev.includes(id) ? prev.filter(pId =&gt; pId !== id) : [...prev, id]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const calculateTotals = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const allPkgs = [...packages.limpopo, ...packages.mpumalanga];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const selected = allPkgs.filter(p =&gt; selectedPackages.includes(p.id));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return selected.reduce((acc, curr) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>acc.cost += curr.cost;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>acc.saving += curr.saving;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>acc.value += curr.value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return acc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, { cost: 0, saving: 0, value: 0 });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const totals = calculateTotals();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Navigation */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="w-10 h-10 bg-orange-600 text-white rounded-xl flex items-center justify-center transform rotate-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;HardHat className="w-6 h-6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h1 className="font-black text-xl tracking-tight text-slate-900 leading-none"&gt;LADUMA&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-xs font-bold text-orange-600 uppercase tracking-wider"&gt;Hardware&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="hidden md:flex gap-8 text-sm font-bold text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#context" className="hover:text-orange-600 transition-colors"&gt;The Why&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#creative" className="hover:text-orange-600 transition-colors"&gt;Creative Hooks&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#mechanics" className="hover:text-orange-600 transition-colors"&gt;Campaign&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#investment" className="hover:text-orange-600 transition-colors"&gt;Investment&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Hero Section */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;header className="relative bg-slate-900 text-white overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-6xl mx-auto px-6 py-24 md:py-32 relative z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="inline-block bg-orange-500/20 border border-orange-500/30 text-orange-400 px-4 py-1.5 rounded-full text-sm font-bold tracking-wide mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Proposal for 2026</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Empowering the &lt;br/&gt;&lt;span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600"&gt;2026 DIYer.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-xl md:text-2xl text-slate-300 max-w-2xl mb-12 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Transforming weekend warriors into master builders through the power of hyper-local radio.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex flex-col md:flex-row gap-6 border-t border-slate-700/50 pt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-xs text-slate-400 uppercase tracking-widest mb-1"&gt;Prepared By&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="font-semibold"&gt;Prebs Naidoo&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-orange-400"&gt;MPoWrD Media Solutions&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="hidden md:block w-px bg-slate-700/50"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-xs text-slate-400 uppercase tracking-widest mb-1"&gt;Prepared For&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="font-semibold"&gt;Laduma Hardware&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* The Why Now &amp; Audience Section */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section id="context" className="py-20 max-w-6xl mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid md:grid-cols-2 gap-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{/* Trends */}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="absolute top-0 right-0 p-8 opacity-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;TrendingUp className="w-48 h-48" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Radio className="w-6 h-6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 className="text-2xl font-bold mb-4"&gt;The "Why Now": 2026 Trends&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Industry data for 2026 highlights a significant shift in home improvement. Modern homeowners are taking on more ambitious projects like smart home integrations and sustainable material upgrades.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;br/&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Radio remains the perfect medium to capture this empowered audience during their commutes, planting the seed for their weekend projects right when they are most receptive.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>{/* Audience */}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="absolute top-0 right-0 p-8 opacity-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Users className="w-48 h-48" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Hammer className="w-6 h-6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 className="text-2xl font-bold mb-4"&gt;Audience Alignment&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Our hyper-local station demographics match your ideal customer profile perfectly. We all have a tale of a DIY disaster—whether at a friend's house or in a public space.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;br/&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Our listeners value community trust and genuine expertise. Laduma Hardware's ability to offer specialized advice makes it the ultimate local resource to transform their DIY journey.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Creative Hooks Section */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section id="creative" className="py-20 bg-slate-900 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-6xl mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="text-center max-w-3xl mx-auto mb-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-4xl font-black mb-4"&gt;The Creative Hooks: &lt;span className="text-orange-500"&gt;Owning The Weekend&lt;/span&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-300 text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>To drive foot traffic, we will build on the revolutionary concept of "Owning The Weekend". We want listeners to take charge of their DIY projects with Laduma Hardware as their trusted partner.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex flex-col md:flex-row gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{/* Tabs Sidebar */}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="md:w-1/3 flex flex-col gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>onClick={() =&gt; setActiveTab(1)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>className={`text-left p-6 rounded-2xl transition-all duration-300 ${activeTab === 1 ? 'bg-orange-600 shadow-lg shadow-orange-900/50' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}`}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="block text-xs uppercase tracking-wider mb-2 opacity-80"&gt;Concept 1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="block text-xl font-bold"&gt;The Weekend Warrior&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>onClick={() =&gt; setActiveTab(2)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>className={`text-left p-6 rounded-2xl transition-all duration-300 ${activeTab === 2 ? 'bg-orange-600 shadow-lg shadow-orange-900/50' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}`}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="block text-xs uppercase tracking-wider mb-2 opacity-80"&gt;Concept 2&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="block text-xl font-bold"&gt;Pro-Contractor Reliability&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>{/* Tab Content */}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="md:w-2/3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{activeTab === 1 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="animate-in fade-in slide-in-from-right-4 duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-slate-800 rounded-2xl p-8 mb-6 border border-slate-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 className="text-sm uppercase tracking-widest text-orange-400 font-bold mb-2"&gt;Focus&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-2xl font-light"&gt;Turning disasters into triumphs.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;MockAudioPlayer<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title="Play Concept 1 Demo"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>soundEffect="The sharp sound of a drill slipping, followed by a heavy sigh."</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>script="We all have a tale of a DIY disaster. But fear not, Laduma's experts are here to transform your DIY journey. Picture a weekend filled with DIY triumphs, where you become the master of your own domain. DIY yourself straight into the weekend with Laduma Hardware!"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{activeTab === 2 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="animate-in fade-in slide-in-from-right-4 duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-slate-800 rounded-2xl p-8 mb-6 border border-slate-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 className="text-sm uppercase tracking-widest text-orange-400 font-bold mb-2"&gt;Focus&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-2xl font-light"&gt;Efficiency, durability, and expert trust.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;MockAudioPlayer<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title="Play Concept 2 Demo"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>script="Unlock your DIY potential and bid farewell to epic fails with Laduma Hardware's ingenious solution! Our expert will guide you through the process, ensuring you not only fix it but also learn the art of DIY perfection. From painting walls and cutting tiles to expertly draining pools, Laduma Hardware is where you save and score!"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Campaign Mechanics */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section id="mechanics" className="py-20 max-w-6xl mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-4xl font-black text-slate-900 mb-4"&gt;Core Campaign Mechanics&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-lg text-slate-600"&gt;Each 4-week station schedule revolves around our "Own The Weekend" sponsorship.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Calendar className="w-8 h-8 text-orange-500 mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 className="text-lg font-bold mb-2"&gt;Weekend Bookends&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 text-sm"&gt;Starts Friday at 6pm with a 15s power-spot, ends with a high-impact 15s live read on Sunday evening at 6pm.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Radio className="w-8 h-8 text-orange-500 mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 className="text-lg font-bold mb-2"&gt;Client Generics&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 text-sm"&gt;30-second generics running per station to highlight client deals and Unique Selling Propositions.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Mic2 className="w-8 h-8 text-orange-500 mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 className="text-lg font-bold mb-2"&gt;Interviews&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 text-sm"&gt;Conducting interviews with brand representatives for on-air promotion to boost brand visibility.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow lg:col-span-1 md:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Gift className="w-8 h-8 text-orange-500 mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 className="text-lg font-bold mb-2"&gt;Competitions&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 text-sm"&gt;4 x Giveaways per station, supported by tactical promos to prompt listeners to enter.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Smartphone className="w-8 h-8 text-orange-500 mb-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 className="text-lg font-bold mb-2"&gt;Digital Amplification&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-slate-600 text-sm"&gt;Boosted social media campaigns aligned with broadcast times to drive engagement and achieve multi-channel marketing objectives.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Investment Breakdown */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section id="investment" className="py-20 bg-slate-100 border-t border-slate-200 relative pb-40"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-6xl mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-4xl font-black text-slate-900 mb-2"&gt;Investment Breakdown&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-slate-600 text-lg"&gt;Select packages to calculate your total campaign investment.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="bg-amber-100 text-amber-800 px-4 py-3 rounded-xl text-sm font-medium border border-amber-200 inline-flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Note: 1 Month / 4-Week Duration per Station. All costs Ex VAT. Prizes not included.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{/* Limpopo */}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Limpopo Stations</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded-full"&gt;3 Options&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{packages.limpopo.map(pkg =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;PackageCard<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>key={pkg.id}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pkg={pkg}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isSelected={selectedPackages.includes(pkg.id)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onToggle={togglePackage}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>{/* Mpumalanga */}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Mpumalanga Stations</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded-full"&gt;3 Options&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{packages.mpumalanga.map(pkg =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;PackageCard<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>key={pkg.id}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pkg={pkg}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isSelected={selectedPackages.includes(pkg.id)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onToggle={togglePackage}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Sticky Bottom Calculator */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className={`fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] transition-transform duration-500 z-50 ${selectedPackages.length &gt; 0 ? 'translate-y-0' : 'translate-y-full'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Calculator className="w-6 h-6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-slate-500 font-bold uppercase tracking-wider"&gt;Campaign Summary&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-slate-900 font-medium"&gt;{selectedPackages.length} package(s) selected&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex flex-col md:flex-row items-center gap-6 md:gap-12 w-full md:w-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="flex flex-col items-center md:items-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-xs text-slate-500 font-bold uppercase tracking-wider"&gt;Total Value&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-lg font-medium text-slate-400 line-through"&gt;{formatCurrency(totals.value)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="flex flex-col items-center md:items-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-xs text-emerald-600 font-bold uppercase tracking-wider"&gt;Total Savings&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-lg font-bold text-emerald-600"&gt;{formatCurrency(totals.saving)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="flex flex-col items-center md:items-end bg-slate-50 px-6 py-2 rounded-xl border border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-xs text-slate-900 font-bold uppercase tracking-wider"&gt;Total Investment&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span className="text-3xl font-black text-orange-600"&gt;{formatCurrency(totals.cost)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">}</p>
+</body>
+</html>
